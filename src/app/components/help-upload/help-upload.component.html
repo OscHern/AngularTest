@@ -1,0 +1,27 @@
+<div class="offcanvas offcanvas-end" tabindex="-1" id="helpUploadOffcanvas" aria-labelledby="helpUploadOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="helpUploadOffcanvasLabel">Ayuda para Subir Archivos</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <p>Aquí puedes incluir instrucciones o ayuda sobre cómo subir archivos.</p>
+    <div class="d-flex align-items-start">
+      <div #vPillsTab class="nav flex-column nav-pills me-3" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+        <button class="nav-link active" id="v-pills-home-tab" data-bs-toggle="pill" data-bs-target="#v-pills-home" type="button" role="tab" aria-controls="v-pills-home" aria-selected="true">Paso 1</button>
+        <button class="nav-link" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile" aria-selected="false">Paso 2</button>
+      </div>
+      <div class="tab-content" id="v-pills-tabContent">
+        <div class="tab-pane fade show active" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab">
+          <p>Seleccione el tipo de archivo ("RRHH" o "Contabilidad") y un archivo Excel (.xlsx) de menos de 1GB.</p>
+        </div>
+        <div class="tab-pane fade" id="v-pills-profile" role="tabpanel" aria-labelledby="v-pills-profile-tab">
+          <p>Haga clic en "Subir" para procesar el archivo. Asegúrese de que cumpla con los formatos requeridos.</p>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex justify-content-between mt-3">
+      <button class="btn btn-secondary" (click)="previousTab()" [disabled]="currentTabIndex === 0">Anterior</button>
+      <button class="btn btn-primary" (click)="nextTab()" [disabled]="currentTabIndex === totalTabs - 1">Siguiente</button>
+    </div>
+  </div>
+</div>

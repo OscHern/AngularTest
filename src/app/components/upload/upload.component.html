@@ -1,0 +1,54 @@
+<div class="form-group">
+  <!-- SELECT TIPO DE ARCHIVO -->
+  <div class="mb-3">
+    <label for="ControlInput1" class="form-label">
+      Tipo de archivo <span class="text-danger">*</span>
+    </label>
+    <select
+      class="form-select"
+      [(ngModel)]="selectedType"
+      id="ControlInput1"
+      (change)="onTypeSelected()"
+      [ngClass]="{'is-invalid': showTypeError}">
+      <option value="" disabled>Seleccione...</option>
+      <option value="rrhh">RRHH</option>
+      <option value="contabilidad">Contabilidad</option>
+    </select>
+    <div *ngIf="showTypeError" class="invalid-feedback">
+      Por favor seleccione un tipo de archivo.
+    </div>
+  </div>
+
+  <!-- INPUT ARCHIVO + BOTÓN SUBIR -->
+  <div class="input-group mb-3">
+    <input
+      #fileInput
+      type="file"
+      class="form-control"
+      id="inputGroupFile04"
+      (focus)="onFileInputFocus()"
+      (change)="onFileSelected($event)"
+      accept=".xlsx"
+      [ngClass]="{'is-invalid': showFileError}"
+      [disabled]="isProcessing">
+    
+    <button
+      class="btn btn-primary"
+      (click)="uploadFile()"
+      [disabled]="isUploadDisabled"
+      type="button">
+      <fa-icon [icon]="faUpload"></fa-icon>
+      {{ isProcessing ? 'Procesando...' : 'Subir' }}
+    </button>
+  </div>
+
+  <!-- ERROR ARCHIVO -->
+  <div *ngIf="showFileError" class="invalid-feedback d-block">
+    Por favor seleccione un archivo Excel (.xlsx).
+  </div>
+
+  <!-- INFO -->
+  <div class="form-text text-muted">
+    <small>Tamaño máximo permitido: 1GB.</small>
+  </div>
+</div>

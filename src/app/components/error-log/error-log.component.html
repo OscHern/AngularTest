@@ -1,0 +1,16 @@
+<div *ngIf="errors.length > 0" class="alert alert-danger">
+  <h4>Errores Encontrados:</h4>
+  <table class="table table-striped">
+    <thead>
+      <tr><th>Tipo</th><th>Fila</th><th>Columna</th><th>Descripción</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let error of errors">
+        <td>{{ error.type }}</td>
+        <td>{{ error.row }}</td>
+        <td>{{ error.column }}</td>
+        <td>{{ error.message }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

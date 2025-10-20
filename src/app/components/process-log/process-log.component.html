@@ -1,0 +1,20 @@
+<div class="card">
+  <div class="card-header">
+    Log de Proceso
+    <button class="btn btn-sm btn-secondary float-end" (click)="onHide()">Ocultar</button>
+  </div>
+  <ul class="list-group list-group-flush">
+    <li *ngFor="let log of logs" class="list-group-item">
+      <fa-icon
+        [icon]="getIcon(log.status)"
+        [class.fa-spin]="log.status === 'processing'"
+        [ngClass]="{
+          'text-success': log.status === 'success',
+          'text-danger': log.status === 'error',
+          'text-primary': log.status === 'processing'
+        }"
+      ></fa-icon>
+      {{ log.step }}: {{ log.message }}
+    </li>
+  </ul>
+</div>

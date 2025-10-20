@@ -1,0 +1,10 @@
+
+<div *ngIf="processedData" class="alert alert-success" role="alert">
+  <h3>Tabla Procesada</h3>
+  <table>
+    <tr *ngFor="let row of processedData">
+      <td *ngFor="let cell of row">{{ cell }}</td>
+    </tr>
+  </table>
+  <button (click)="sendToWebService()">Enviar a Web Service</button>
+</div>

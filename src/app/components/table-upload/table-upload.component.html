@@ -1,0 +1,20 @@
+<div *ngIf="fileInfo" class="alert alert-primary file-info-container" role="alert">
+  <div class="d-flex justify-content-between align-items-start">
+    <div class="file-info-header">
+      <fa-icon [icon]="faFile" class="file-icon"></fa-icon>
+      <h4 class="mb-0">Información del Archivo</h4>
+    </div>
+    <button
+      type="button"
+      class="btn-close"
+      aria-label="Close"
+      (click)="fileInfo = null"
+    ></button>
+  </div>
+  <table class="mt-2">
+    <tr><td><b>Nombre:</b></td><td>{{ fileInfo.name }}</td></tr>
+    <tr><td><b>Columnas:</b></td><td>{{ fileInfo.columns }}</td></tr>
+    <tr><td><b>Filas:</b></td><td>{{ fileInfo.rows }}</td></tr>
+    <tr><td><b>Hojas:</b></td><td>{{ fileInfo.sheets }}</td></tr>
+  </table>
+</div>

@@ -1,0 +1,74 @@
+
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
+@RestController
+@RequestMapping("/api/files")
+public class FileController {
+
+    @Value("${app.upload.directory}")
+    private String uploadDir;
+
+    // Guardar archivo Excel con rename por fecha
+    @PostMapping("/save")
+    public ResponseEntity<String> saveFile(@RequestParam("file") MultipartFile file) {
+        try {
+            Path directory = Paths.get(uploadDir);
+            if (!Files.exists(directory)) {
+                Files.createDirectories(directory);
+            }
+            // Obtener fecha actual (YYYY-MM-DD)
+            String currentDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+            String originalName = file.getOriginalFilename();
+            String newName = originalName.replace(".xlsx", "_" + currentDate + ".xlsx");
+            Path filePath = directory.resolve(newName);
+            file.transferTo(filePath.toFile());
+            return ResponseEntity.ok("Archivo guardado y renombrado: " + filePath);
+        } catch (IOException e) {
+            return ResponseEntity.status(500).body("Error al guardar: " + e.getMessage());
+        }
+    }
+
+    // Listar archivos (excluyendo .deleted)
+    @GetMapping
+    public ResponseEntity<List<String>> listFiles() {
+        File directory = new File(uploadDir);
+        if (!directory.exists()) {
+            return ResponseEntity.ok(List.of());
+        }
+        List<String> files = Arrays.stream(directory.listFiles())
+                .filter(f -> f.isFile() && !f.getName().endsWith(".deleted"))
+                .map(File::getName)
+                .collect(Collectors.toList());
+        return ResponseEntity.ok(files);
+    }
+
+    // Borrar lógicamente (renombrar a .deleted)
+    @DeleteMapping("/{filename}")
+    public ResponseEntity<String> logicalDelete(@PathVariable String filename) {
+        Path filePath = Paths.get(uploadDir, filename);
+        if (Files.exists(filePath)) {
+            try {
+                Files.move(filePath, Paths.get(uploadDir, filename + ".deleted"));
+                return ResponseEntity.ok("Archivo borrado lógicamente: " + filename);
+            } catch (IOException e) {
+                return ResponseEntity.status(500).body("Error al borrar: " + e.getMessage());
+            }
+        }
+        return ResponseEntity.notFound().build();
+    }
+}

@@ -1,0 +1,16 @@
+<div class="card">
+  <div class="card-header">Gestión de Archivos Subidos</div>
+  <table class="table table-striped">
+    <thead>
+      <tr><th>Nombre de Archivo</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let file of files">
+        <td>{{ file }}</td>
+        <td>
+          <button class="btn btn-danger btn-sm" (click)="deleteFile(file)">Borrar Lógicamente</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

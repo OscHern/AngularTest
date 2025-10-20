@@ -1,0 +1,15 @@
+@PostMapping("/api/upload")
+public ResponseEntity<String> uploadFile(@RequestParam("file") MultipartFile file) {
+    try {
+        BufferedReader reader = new BufferedReader(new InputStreamReader(file.getInputStream()));
+        String line;
+        while ((line = reader.readLine()) != null) {
+            String[] columns = line.split("\\|");
+            // Procesar columnas (e.g., columns[0], columns[1], etc.)
+            System.out.println(Arrays.toString(columns));
+        }
+        return ResponseEntity.ok("Archivo procesado exitosamente");
+    } catch (IOException e) {
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error al procesar el archivo");
+    }
+}

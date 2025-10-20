@@ -1,0 +1,22 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">Mi Aplicación</a>
+    <!-- ... (otros elementos del menú) ... -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <!-- El ícono se define y usa aquí, en el AppComponent -->
+          <a class="nav-link" routerLink="/synchronization" routerLinkActive="active">
+            <fa-icon [icon]="faSync"></fa-icon> Sincronizar
+          </a>
+          <a class="nav-link" routerLink="/file-manager">Ver Archivos Subidos</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <!-- Las rutas (como la de Home o la de Synchronization) se cargan aquí -->
+  <router-outlet></router-outlet>
+</div>

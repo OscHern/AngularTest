@@ -1,0 +1,38 @@
+<button class="btn btn-info position-fixed bottom-0 end-0 m-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#helpUploadOffcanvas" aria-controls="helpUploadOffcanvas">
+  <fa-icon [icon]="faQuestionCircle"></fa-icon> Ayuda
+</button>
+
+<h1 class="text-center">Página Principal de Sincronización</h1>
+
+<div class="container">
+  <div class="row">
+    <div class="col-6">
+      <!-- ← NUEVO: Escuchar evento de cambio de archivo -->
+      <app-upload 
+        (fileUploaded)="onFileUpload($event)" 
+        (fileChanged)="onFileChanged()"
+        [isProcessing]="isProcessing">
+      </app-upload>    
+    </div>
+    <div class="col-4">
+      <app-table-upload *ngIf="fileInfo" [fileInfo]="fileInfo"></app-table-upload>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-6 p-4">
+      <app-process-log *ngIf="showProcessLog" [logs]="processLogs"></app-process-log>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12 p-2">
+      <app-error-log *ngIf="errors.length > 0" [errors]="errors"></app-error-log>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-12 p-2">
+      <app-table-synchronization *ngIf="showTableSync" [processedData]="processedData" [txtContent]="txtContent" (sendEvent)="onSendToService($event)"></app-table-synchronization>
+    </div>
+  </div>
+</div>
+
+<app-help-upload></app-help-upload>
